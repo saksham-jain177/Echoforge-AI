@@ -260,6 +260,12 @@ def tts():
     try:
         print(f"Generating new TTS for: {text[:20]}...")
         response = requests.post(url, json=payload, headers=headers)
+        
+        # Handle Render Shared IP Ban (Unusual Activity)
+        if response.status_code == 401 and "Unusual activity" in response.text:
+            print("WARNING: ElevenLabs blocked Render IP. Triggering fallback to WebSpeech.")
+            return jsonify({"error": "ElevenLabs IP Block", "fallback": True}), 429
+
         if not response.ok:
             print(f"ElevenLabs API Error: {response.status_code} - {response.text}")
         response.raise_for_status()
@@ -272,7 +278,9 @@ def tts():
 
     except Exception as e:
         print(f"ElevenLabs Exception: {str(e)}")
-        return jsonify({"error": str(e)}), 500
+        # If it's the IP block (caught above but raised separately?) no, returns 429.
+        # For other exceptions, return 429 to trigger fallback safely
+        return jsonify({"error": str(e), "fallback": True}), 429
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))

@@ -53,9 +53,11 @@ export const useTTS = () => {
 
                 await audio.play();
                 return;
+            } else if (response.status === 429) {
+                console.info("Switching to offline voice (Cloud TTS busy/unavailable)");
             }
         } catch (e) {
-            console.log("ElevenLabs skipped or failed, falling back to WebSpeech");
+            console.log("TTS fallback triggered (Standard behavior for high-traffic status)");
         }
 
         const utterance = new SpeechSynthesisUtterance(text);
