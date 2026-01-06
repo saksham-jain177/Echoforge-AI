@@ -8,6 +8,7 @@ OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
 MODEL_NAME = "llama3.1:8b-instruct-q4_K_M"
 
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+OPENROUTER_API_KEY_V2 = os.getenv("OPENROUTER_API_KEY_V2")
 YOUR_SITE_URL = os.getenv("YOUR_SITE_URL", "http://localhost:5173")
 YOUR_SITE_NAME = os.getenv("YOUR_SITE_NAME", "Echoforge AI")
 USE_OLLAMA = os.getenv("USE_OLLAMA", "false").lower() == "true"
@@ -69,13 +70,14 @@ def generate_response(message, model="openrouter/auto", api_key=None):
             print(f"Ollama Error: {e}. Falling back to OpenRouter...")
 
     # 2. Fallback to OpenRouter
-    final_api_key = api_key or OPENROUTER_API_KEY
+    # Prioritize V2 key which is verified working in app.py
+    final_api_key = api_key or OPENROUTER_API_KEY_V2 or OPENROUTER_API_KEY
     if not final_api_key:
         return "I'm having trouble connecting to my local brain (Ollama), and I don't have an OpenRouter API key to fall back on."
 
     try:
-        # Use a reliable free model for V1
-        fallback_model = model if model and model != 'openrouter/auto' else 'openai/gpt-oss-20b:free'
+        # Use a reliable stable model (Gemini 2.0 Flash is verified working today)
+        fallback_model = model if model and model != 'openrouter/auto' else 'google/gemini-2.0-flash-001'
         
         headers = {
             "Authorization": f"Bearer {final_api_key}",
