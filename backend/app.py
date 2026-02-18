@@ -33,28 +33,17 @@ os.makedirs(TTS_CACHE_DIR, exist_ok=True)
 OPENROUTER_API_KEY_V2 = os.getenv("OPENROUTER_API_KEY_V2")
 SEMANTIC_MODEL = "google/gemini-2.0-flash-001"
 
-CANONICAL_ANSWERS = {
-    "1": {
-        "question": "What should we know about your life story in a few sentences?",
-        "answer": "I am Saksham Jain, a Computer Science graduate based in New Delhi who obsesses over automation. I built and shipped production systems early, and I keep removing manual friction anywhere I work. Curiosity and persistence drive every decision."
-    },
-    "2": {
-        "question": "What's your number one superpower?",
-        "answer": "My edge is rapid adaptation under pressure. As a fresher I jumped straight into a US production team with no ramp and matched the pace immediately."
-    },
-    "3": {
-        "question": "What are the top 3 areas you'd like to grow in?",
-        "answer": "Deepening architectural judgment for large AI systems. Sharpening long-horizon project discipline. Expanding my ability to translate ambiguous business requirements into precise technical execution."
-    },
-    "4": {
-        "question": "What misconception do your coworkers have about you?",
-        "answer": "People assume I am overly serious or rigid because I move fast and cut noise. In practice I am collaborative, transparent, and easy to work with once expectations are aligned."
-    },
-    "5": {
-        "question": "How do you push your boundaries and limits?",
-        "answer": "I force skill expansion through uncomfortable execution cycles. I pick problems that exceed my current ceiling, build until failure points appear, correct them, then repeat until the ceiling breaks."
-    }
-}
+# Load Persona Data
+def load_persona():
+    try:
+        with open(os.path.join(os.path.dirname(__file__), 'persona.json'), 'r') as f:
+            return json.load(f)
+    except Exception as e:
+        print(f"Error loading persona.json: {e}")
+        return {}
+
+PERSONA = load_persona()
+CANONICAL_ANSWERS = PERSONA.get("canonical_answers", {})
 
 def sanitize_input(text):
     """Sanitize input to remove potential HTML/Script tags."""

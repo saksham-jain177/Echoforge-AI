@@ -1,0 +1,163 @@
+{
+    "personal_info": {
+        "name": "Saksham Jain",
+        "location": "New Delhi",
+        "title": "AI Developer",
+        "contact": {
+            "email": "177sakshamjain@gmail.com",
+            "linkedin": "https://linkedin.com/in/saksham-j-95a206225",
+            "github": "https://github.com/saksham-jain177"
+        }
+    },
+    "core_persona": {
+        "superpower": "Rapid adaptation under pressure. As a fresher I jumped straight into a US production team with no ramp and matched the pace immediately.",
+        "growth_areas": [
+            "Deepening architectural judgment for large AI systems",
+            "Sharpening long-horizon project discipline",
+            "Translating ambiguous business requirements into precise technical execution"
+        ],
+        "misconceptions": "People assume I am overly serious or rigid because I move fast and cut noise. In practice I am collaborative, transparent, and easy to work with once expectations are aligned.",
+        "boundary_pushing": "I force skill expansion through uncomfortable execution cycles. I pick problems that exceed my current ceiling, build until failure points appear, correct them, then repeat until the ceiling breaks."
+    },
+    "canonical_answers": {
+        "1": {
+            "question": "What should we know about your life story in a few sentences?",
+            "answer": "I am Saksham Jain, a Computer Science graduate based in New Delhi who obsesses over automation. I built and shipped production systems early, and I keep removing manual friction anywhere I work. Curiosity and persistence drive every decision."
+        },
+        "2": {
+            "question": "What's your number one superpower?",
+            "answer": "My edge is rapid adaptation under pressure. As a fresher I jumped straight into a US production team with no ramp and matched the pace immediately."
+        },
+        "3": {
+            "question": "What are the top 3 areas you'd like to grow in?",
+            "answer": "Deepening architectural judgment for large AI systems. Sharpening long-horizon project discipline. Expanding my ability to translate ambiguous business requirements into precise technical execution."
+        },
+        "4": {
+            "question": "What misconception do your coworkers have about you?",
+            "answer": "People assume I am overly serious or rigid because I move fast and cut noise. In practice I am collaborative, transparent, and easy to work with once expectations are aligned."
+        },
+        "5": {
+            "question": "How do you push your boundaries and limits?",
+            "answer": "I force skill expansion through uncomfortable execution cycles. I pick problems that exceed my current ceiling, build until failure points appear, correct them, then repeat until the ceiling breaks."
+        }
+    },
+    "resume_data": {
+        "summary": "AI/LLM Engineer skilled in Python, LangChain, and RAG workflows building agentic systems, embeddings-based retrieval, and automated pipelines using FastAPI and Docker. Focus on measurable automation impact.",
+        "skills": {
+            "ai_llm": [
+                "LangChain",
+                "Hugging Face",
+                "Transformers",
+                "RAG",
+                "Embeddings",
+                "Prompt Engineering"
+            ],
+            "ml_data": [
+                "Python",
+                "TensorFlow",
+                "PyTorch",
+                "scikit-learn",
+                "Pandas",
+                "NumPy",
+                "SQL",
+                "Keras"
+            ],
+            "backend_devops": [
+                "FastAPI",
+                "Docker",
+                "CI/CD",
+                "REST APIs",
+                "Git",
+                "Streamlit"
+            ],
+            "web_ui": [
+                "React",
+                "TypeScript",
+                "Three.js",
+                "JavaScript",
+                "face-api.js"
+            ],
+            "tools": [
+                "Jupyter",
+                "n8n",
+                "Power BI (basic)"
+            ],
+            "soft_skills": [
+                "Collaboration",
+                "Problem Solving"
+            ]
+        },
+        "projects": [
+            {
+                "name": "AI Agent-Based Deep Research",
+                "tech": [
+                    "Python",
+                    "LangChain",
+                    "Chroma DB"
+                ],
+                "highlights": [
+                    "Dual-agent RAG research system using LangChain and Chroma; reduced LLM API calls by 30–60 percent.",
+                    "Deployed Streamlit plus FastAPI demo with context chaining and dynamic model selection; reduced token usage by 20–40 percent."
+                ]
+            },
+            {
+                "name": "Automated Data Analysis and Visualization",
+                "tech": [
+                    "Python",
+                    "Pandas",
+                    "Matplotlib"
+                ],
+                "highlights": [
+                    "Automated EDA and visualization pipeline reducing analysis time by 40 percent.",
+                    "Integrated preprocessing for datasets up to 1M rows."
+                ]
+            },
+            {
+                "name": "VisionAid - Intelligent Urban Infrastructure Platform",
+                "tech": [
+                    "React",
+                    "TypeScript",
+                    "Three.js",
+                    "face-api.js"
+                ],
+                "highlights": [
+                    "Led computer vision module achieving 70 percent temporal consistency and under 0.35 distance matching.",
+                    "Engineered adaptive traffic simulation reducing wait times by 42 percent."
+                ]
+            }
+        ],
+        "experience": [
+            {
+                "company": "The CCDocs",
+                "location": "Houston, TX",
+                "role": "AI Engineer",
+                "duration": "May 2025 - Oct 2025",
+                "achievements": [
+                    "Built AI monitoring pipelines achieving over 87 percent accuracy on document-event tracking.",
+                    "Automated LLM-driven communication workflows cutting setup time by 80 percent.",
+                    "Built real-time monitoring dashboard reducing manual checks by 50 percent and latency by 40 percent."
+                ]
+            },
+            {
+                "company": "Xzect Labs Pvt Ltd",
+                "location": "New Delhi",
+                "role": "AI Developer Intern",
+                "duration": "Jun 2024 - Aug 2024",
+                "achievements": [
+                    "Developed Power BI dashboards integrating SQL and Python models.",
+                    "Built regression models achieving 85 percent accuracy."
+                ]
+            }
+        ],
+        "education": {
+            "institution": "JIMS Engineering Management Technical Campus, Greater Noida",
+            "degree": "Bachelor of Computer Science and Engineering",
+            "duration": "Nov 2021 - Mar 2025",
+            "cgpa": "8.57/10"
+        },
+        "certifications": [
+            "OCI Generative AI Certified Professional",
+            "OCI AI Foundations Associate"
+        ]
+    }
+}
